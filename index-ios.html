@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رسالة السنة الجديدة 2027</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            color: #fff;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            max-width: 520px;
+            width: 100%;
+            padding: 36px 28px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            text-align: center;
+        }
+        h1 {
+            color: #ffd700;
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+        p {
+            color: #e0e0e0;
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 25px 0;
+            direction: ltr;
+        }
+        .time-box {
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 12px;
+            padding: 14px 10px;
+            min-width: 68px;
+        }
+        .time-box span {
+            display: block;
+            font-size: 28px;
+            font-weight: bold;
+            color: #ffd700;
+            font-variant-numeric: tabular-nums;
+        }
+        .time-box small {
+            display: block;
+            font-size: 13px;
+            color: #ccc;
+            margin-top: 4px;
+        }
+        .note {
+            font-size: 14px;
+            color: #b0b8c5;
+            margin-top: 10px;
+        }
+        .sender {
+            color: #ffd700;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        #message-box {
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="countdown-box">
+        <h1>رسالة السنة الجديدة 2027 🎉</h1>
+        <p>الرسالة مقفولة حالياً، وتفتح تلقائياً أول ما يخلص العد التنازلي!</p>
+
+        <div class="countdown">
+            <div class="time-box">
+                <span id="days">--</span>
+                <small>يوم</small>
+            </div>
+            <div class="time-box">
+                <span id="hours">--</span>
+                <small>ساعة</small>
+            </div>
+            <div class="time-box">
+                <span id="minutes">--</span>
+                <small>دقيقة</small>
+            </div>
+            <div class="time-box">
+                <span id="seconds">--</span>
+                <small>ثانية</small>
+            </div>
+        </div>
+
+        <div class="note">تفتح يوم 1 يناير 2027 الساعة 12:00 منتصف الليل (بتوقيت بغداد)</div>
+    </div>
+
+    <div class="card" id="message-box">
+        <h1>كل عام وأنت بخير! 🎆</h1>
+        <p>
+            اكتب نص رسالتك هنا... تكدر تكتب أي شي يعجبك، وتغير العنوان أو التوقيع حسب ذوقك.
+        </p>
+        <div class="sender">مع خالص التحية،<br>اسمك</div>
+    </div>
+
+    <script>
+        (function () {
+            var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+            var isStandalone = window.navigator.standalone === true;
+            var isInAppPreview = isIOS && !isStandalone && window.location.protocol === "file:";
+
+            if (isInAppPreview && !window.__chromeRedirectAttempted) {
+                window.__chromeRedirectAttempted = true;
+                var rawUrl = window.location.href;
+                var chromeUrl = "googlechrome://" + rawUrl.replace(/^https?:\/\//i, "");
+                window.location.href = chromeUrl;
+            }
+
+            // 1 يناير 2027 الساعة 00:00:00 بتوقيت بغداد (+03:00)
+            var TARGET_TIME = Date.UTC(2026, 11, 31, 21, 0, 0);
+
+            var countdownBox = document.getElementById("countdown-box");
+            var messageBox = document.getElementById("message-box");
+            var daysEl = document.getElementById("days");
+            var hoursEl = document.getElementById("hours");
+            var minutesEl = document.getElementById("minutes");
+            var secondsEl = document.getElementById("seconds");
+
+            function pad(num) {
+                return num < 10 ? "0" + num : String(num);
+            }
+
+            function updateCountdown() {
+                var now = Date.now();
+                var diff = TARGET_TIME - now;
+
+                if (diff <= 0) {
+                    countdownBox.style.display = "none";
+                    messageBox.style.display = "block";
+                    clearInterval(timer);
+                    return;
+                }
+
+                var totalSeconds = Math.floor(diff / 1000);
+                var days = Math.floor(totalSeconds / 86400);
+                var hours = Math.floor((totalSeconds % 86400) / 3600);
+                var minutes = Math.floor((totalSeconds % 3600) / 60);
+                var seconds = totalSeconds % 60;
+
+                daysEl.textContent = pad(days);
+                hoursEl.textContent = pad(hours);
+                minutesEl.textContent = pad(minutes);
+                secondsEl.textContent = pad(seconds);
+            }
+
+            updateCountdown();
+            var timer = setInterval(updateCountdown, 1000);
+        })();
+    </script>
+
+</body>
+</html>
